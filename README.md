@@ -1,11 +1,11 @@
-<p align="center">
+<div align="center">
   <img src="./public/lite-voyager.svg" width="84" height="84" alt="Lite Voyager Logo" />
-</p>
-
-# Lite Voyager
-
-轻量、快速、低内存占用的 Google Gemini 网页端增强扩展。基于 **WXT + Vue 3 + TypeScript + Tailwind CSS** 构建，仅在 Gemini 页面按需挂载，无常驻后台进程。
-
+  <h1>Lite Voyager</h1>
+  <p>
+    轻量、快速、低内存占用的 Google Gemini 网页端增强扩展。<br />
+    基于 <strong>WXT + Vue 3 + TypeScript + Tailwind CSS</strong> 构建，仅在 Gemini 页面按需挂载，无常驻后台进程。
+  </p>
+</div>
 ## 为什么做 Lite Voyager
 
 受开源项目 Voyager 启发，本项目只保留日常高频使用的核心功能，剔除冗余模块与常驻后台开销，追求启动快、体积小（打包约 102 KB）、视觉贴近 Gemini 原生质感。
