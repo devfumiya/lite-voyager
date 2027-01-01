@@ -1,0 +1,501 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:host {
+  font-family: var(--gft-font, 'Google Sans Flex', 'Google Sans', 'Helvetica Neue', sans-serif);
+}
+
+.gf-root,
+.gt-root {
+  font-family: var(--gft-font, 'Google Sans Flex', 'Google Sans', 'Helvetica Neue', sans-serif);
+}
+
+/* 浅色主题变量（按 Gemini 原生采样参数对齐） */
+[data-theme='light'] {
+  --gft-bg: #FFFFFF;
+  --gft-hover: rgba(0, 0, 0, 0.04);
+  --gft-active: var(--gft-native-active, #F2F0F0);
+  --gft-active-text: var(--gft-native-active-text, #000000);
+  --gft-active-weight: var(--gft-native-active-weight, 540);
+  --gft-text: var(--gft-native-text, #000000);
+  --gft-muted: var(--gft-native-section-color, rgba(0, 0, 0, 0.55));
+  --gft-section-color: var(--gft-native-section-color, rgba(0, 0, 0, 0.55));
+  --gft-section-size: var(--gft-native-section-size, 13px);
+  --gft-section-weight: var(--gft-native-section-weight, 400);
+  --gft-section-tracking: var(--gft-native-section-tracking, normal);
+  --gft-accent: #0B57D0;
+  --gft-surface: #FFFFFF;
+  --gft-border: rgba(31, 31, 31, 0.12);
+  --gft-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --gft-menu-bg: #FFFFFF;
+  --gft-menu-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.04);
+  --gft-menu-hover: rgba(0, 0, 0, 0.08);
+  --gft-menu-icon: #1F1F1F;
+  --gft-menu-text: #000000;
+  --gft-danger: #B3261E;
+  --gft-mark: #E37400;
+  --gft-dot-idle: rgba(68, 71, 70, 0.34);
+  --gft-dot-hover: rgba(68, 71, 70, 0.68);
+}
+
+/* 深色主题变量 */
+[data-theme='dark'] {
+  --gft-bg: #1E1F20;
+  --gft-hover: rgba(255, 255, 255, 0.06);
+  --gft-active: var(--gft-native-active, #2D2E30);
+  --gft-active-text: var(--gft-native-active-text, #E3E3E3);
+  --gft-active-weight: var(--gft-native-active-weight, 540);
+  --gft-text: var(--gft-native-text, #E3E3E3);
+  --gft-muted: var(--gft-native-section-color, rgba(255, 255, 255, 0.6));
+  --gft-section-color: var(--gft-native-section-color, rgba(255, 255, 255, 0.6));
+  --gft-section-size: var(--gft-native-section-size, 13px);
+  --gft-section-weight: var(--gft-native-section-weight, 400);
+  --gft-section-tracking: var(--gft-native-section-tracking, normal);
+  --gft-accent: #A8C7FA;
+  --gft-surface: #282A2C;
+  --gft-border: rgba(227, 227, 227, 0.14);
+  --gft-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --gft-menu-bg: #282A2C;
+  --gft-menu-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.36);
+  --gft-menu-hover: rgba(255, 255, 255, 0.08);
+  --gft-menu-icon: #E3E3E3;
+  --gft-menu-text: #E3E3E3;
+  --gft-danger: #F28B82;
+  --gft-mark: #FDD663;
+  --gft-dot-idle: rgba(196, 199, 197, 0.36);
+  --gft-dot-hover: rgba(227, 227, 227, 0.78);
+}
+
+/* 左侧文件夹样式 */
+.gf-root {
+  background-color: transparent;
+  color: var(--gft-text);
+  font-size: var(--gft-font-size, 13px);
+  font-weight: var(--gft-font-weight, 400);
+  line-height: var(--gft-line-height, 21px);
+  letter-spacing: var(--gft-letter-spacing, normal);
+}
+
+.gf-muted {
+  color: var(--gft-muted);
+}
+
+/* 与原生 expandable-section-header-row 像素级对齐：h=32px, 左16px, 右6px */
+.gf-section-header-row {
+  height: 32px;
+  padding-left: 0;
+  padding-right: 6px;
+}
+
+.gf-section-trigger {
+  height: 32px;
+  padding: 1px 6px 1px 16px;
+  color: var(--gft-section-color);
+}
+
+.gf-section-text {
+  color: inherit;
+  font-size: var(--gft-section-size);
+  font-weight: var(--gft-section-weight);
+  letter-spacing: var(--gft-section-tracking);
+  line-height: var(--gft-line-height, 21px);
+}
+
+.gf-section-icon {
+  color: var(--gft-section-color);
+}
+
+/* 箭头与展开/收起动画（与原生 expandable-section 一致：0.2s cubic-bezier(0.2, 0, 0, 1)） */
+.gf-toggle-icon {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s;
+}
+
+.gf-section-toggle-icon {
+  opacity: 0.9;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), opacity 0.2s;
+}
+
+.gf-section-toggle-icon.gf-is-expanded {
+  opacity: 0;
+}
+
+.gf-section-header-row:hover .gf-section-toggle-icon.gf-is-expanded,
+.gf-section-header-row:focus-within .gf-section-toggle-icon.gf-is-expanded {
+  opacity: 0.9;
+}
+
+.gf-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.2s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear 0.2s;
+}
+
+.gf-collapse.gf-expanded {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.2s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear 0s;
+}
+
+.gf-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gf-collapse.gf-expanded.gf-settled > .gf-collapse-inner {
+  overflow: visible;
+}
+
+.gf-section-divider {
+  height: 12px;
+}
+
+/* 与原生 mat-nav-list / conversations-list 对齐：left: 8px, right: 280px */
+.gf-list {
+  padding-left: 8px;
+  padding-right: 0;
+}
+
+.gf-item-row {
+  height: var(--gft-row-height, 32px);
+}
+
+.gf-item-text,
+.gf-chat-text {
+  font-size: var(--gft-font-size, 13px);
+  font-weight: inherit;
+  line-height: var(--gft-line-height, 21px);
+  letter-spacing: var(--gft-letter-spacing, normal);
+}
+
+.gf-row {
+  color: var(--gft-text);
+  font-weight: var(--gft-font-weight, 400);
+}
+
+.gf-row:hover {
+  background-color: var(--gft-hover);
+}
+
+.gf-row-active {
+  background-color: var(--gft-active);
+  color: var(--gft-active-text);
+  font-weight: var(--gft-active-weight);
+}
+
+.gf-row-active:hover {
+  background-color: var(--gft-active);
+}
+
+.gf-icon-btn {
+  color: var(--gft-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.gf-icon-btn:hover {
+  background-color: var(--gft-hover);
+  color: var(--gft-text);
+}
+
+.gf-popover {
+  background-color: var(--gft-surface);
+  color: var(--gft-text);
+  border: 1px solid var(--gft-border);
+  box-shadow: var(--gft-shadow);
+}
+
+/* 原生 lm-menu-theme 操作弹窗（向右侧展开） */
+.gf-menu-popover {
+  background-color: var(--gft-menu-bg);
+  color: var(--gft-menu-text);
+  border: none;
+  box-shadow: var(--gft-menu-shadow);
+  border-radius: 20px;
+  padding: 8px;
+  min-width: 150px;
+  max-width: 280px;
+}
+
+@keyframes gf-menu-pop-right {
+  from {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.gf-menu-open-right {
+  transform-origin: top left;
+  animation: gf-menu-pop-right 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.gf-menu-item {
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--gft-menu-text);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: normal;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.gf-menu-item:hover {
+  background-color: var(--gft-menu-hover);
+}
+
+.gf-menu-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--gft-menu-icon);
+}
+
+.gf-input {
+  background-color: var(--gft-surface);
+  color: var(--gft-text);
+  border: 1.5px solid var(--gft-accent);
+  font-size: var(--gft-font-size, 13px);
+  font-weight: var(--gft-font-weight, 400);
+  line-height: var(--gft-line-height, 21px);
+}
+
+.gf-drop-valid {
+  background-color: var(--gft-active);
+  box-shadow: inset 0 0 0 1.5px var(--gft-accent);
+}
+
+.gf-drop-invalid {
+  box-shadow: inset 0 0 0 1.5px var(--gft-danger);
+  opacity: 0.7;
+}
+
+/* ==================== 右侧时间线导航 ==================== */
+
+/* 固定于 right: 18px（避开浏览器原生滚动条），垂直居中，默认 24px 透明背景 */
+.gt-shell {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  transition: opacity 180ms ease;
+}
+
+/* 窄屏（< 900px）自动半透明避让，悬停或交互时恢复 1 */
+@media (max-width: 899px) {
+  .gt-shell {
+    opacity: 0.3;
+  }
+
+  .gt-shell:hover,
+  .gt-shell:focus-within,
+  .gt-shell.gt-shell-engaged {
+    opacity: 1;
+  }
+}
+
+.gt-filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--gft-muted);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.gt-filter-btn:hover {
+  background-color: var(--gft-hover);
+  color: var(--gft-text);
+}
+
+.gt-filter-btn.gt-filter-active {
+  color: var(--gft-mark);
+  background-color: color-mix(in srgb, var(--gft-mark) 14%, transparent);
+}
+
+/* 轨道本体：最大高度 60vh，超出时自身滚动并隐藏滚动条 */
+.gt-rail {
+  width: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gt-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.gt-node-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  min-height: 16px;
+  flex-shrink: 0;
+  padding: 2px 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 三态视觉分层 */
+.gt-indicator {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--gft-dot-idle);
+  transition:
+    width 180ms cubic-bezier(0.2, 0, 0, 1),
+    height 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+.gt-node-btn:hover .gt-indicator {
+  background-color: var(--gft-dot-hover);
+  transform: scale(1.35);
+}
+
+/* 状态 2：当前视口轮次 -> 4px × 16px 垂直短胶囊，主题强调色 */
+.gt-indicator-active {
+  width: 4px;
+  height: 16px;
+  border-radius: 9999px;
+  background-color: var(--gft-accent);
+}
+
+.gt-node-btn:hover .gt-indicator-active {
+  background-color: var(--gft-accent);
+  transform: scaleY(1.06);
+}
+
+/* 状态 3：已标记（重点）轮次 -> 12px × 4px 横向短杠 */
+.gt-indicator-marked {
+  width: 12px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--gft-mark);
+}
+
+.gt-node-btn:hover .gt-indicator-marked {
+  background-color: var(--gft-mark);
+  transform: scale(1.12);
+}
+
+/* 已标记且为当前视口轮次：保持横向突出短杠并叠加主题强调色外环 */
+.gt-indicator-marked.gt-indicator-active {
+  width: 14px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--gft-mark);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gft-accent) 45%, transparent);
+}
+
+/* 左侧极简悬停气泡（最大宽 220px） */
+.gt-bubble {
+  position: fixed;
+  right: 48px;
+  max-width: 220px;
+  background-color: var(--gft-surface);
+  color: var(--gft-text);
+  border: 1px solid var(--gft-border);
+  box-shadow: var(--gft-shadow);
+  border-radius: 14px;
+  padding: 6px 8px 6px 10px;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.gt-bubble-note {
+  color: var(--gft-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.gt-bubble-sub {
+  color: var(--gft-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+.gt-bubble-preview {
+  color: var(--gft-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
+.gt-bubble-input {
+  width: 162px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background-color: var(--gft-surface);
+  color: var(--gft-text);
+  border: 1.5px solid var(--gft-accent);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.gt-bookmark-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  color: var(--gft-muted);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.gt-bookmark-btn:hover {
+  background-color: var(--gft-hover);
+  color: var(--gft-text);
+}
+
+.gt-bookmark-btn.gt-bookmark-active {
+  color: var(--gft-mark);
+}
+
+.gt-bookmark-btn.gt-bookmark-active:hover {
+  color: var(--gft-mark);
+}
