@@ -23,7 +23,7 @@ export default defineConfig({
     disabled: true,
   },
   manifest: {
-    name: 'Gemini Folders & Timeline',
+    name: 'lite-voyager',
     description:
       'Lightweight Gemini web enhancer with colored folders, conversation timeline, quota tracker, and collapsible code blocks.',
     version: '1.0.0',
